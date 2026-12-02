@@ -8,6 +8,13 @@
       "when": 1796206236666,
       "tag": "0000_relancio_crm",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796220217696,
+      "tag": "0001_restrict_crm_functions",
+      "breakpoints": true
     }
   ]
 }
