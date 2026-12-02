@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep CRM schema tenant-scoped through workspace membership RLS and composite prospect/workspace foreign keys, so cross-company references cannot leak data.
+- Load CRM data via authenticated server functions and TanStack Query under the integration auth gate, so every private operation validates the caller.
+- Keep subscription definitions and CRM calculations in a browser-safe domain module, so future billing can share tested values without simulated entitlements.
+- Keep UI translations in a shared language context; future locales extend dictionaries without duplicating screens.
+- Keep public sample data separate from persisted data and label it explicitly; demo actions require sign-in and never pretend to save.

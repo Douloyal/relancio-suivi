@@ -1,23 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import {createFileRoute,useNavigate} from '@tanstack/react-router';
+import {useEffect,useState} from 'react';
+import {Dashboard} from '@/components/relancio/dashboard';
+import {head} from '@/lib/crm';
+import {demoData} from '@/lib/demo';
+import {useSession} from '@/lib/session';
+export const Route=createFileRoute('/')({head:()=>head('Relancio, votre espace commercial','Découvrez Relancio : suivez vos prospects, devis et relances avec un espace commercial simple et efficace.'),component:Index});
+function Index(){const [data]=useState(()=>demoData());const user=useSession();const nav=useNavigate();useEffect(()=>{if(user)nav({to:'/dashboard',replace:true});},[user,nav]);return <Dashboard data={data} demo/>;}

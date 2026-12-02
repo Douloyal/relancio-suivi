@@ -1,0 +1,10 @@
+import {useEffect,useState,type FormEvent} from 'react';
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {head} from '@/lib/crm';
+import {supabase} from '@/integrations/supabase/client';
+import {useLanguage} from '@/lib/language';
+import {useRecovery} from '@/lib/session';
+import {AuthLayout} from '@/components/relancio/auth';
+import {Button} from '@/components/ui/button';
+export const Route=createFileRoute('/reset-password')({head:()=>head('Réinitialiser le mot de passe','Choisissez un nouveau mot de passe pour votre compte Relancio.'),component:ResetPassword});
+function ResetPassword(){const {t}=useLanguage();const recovery=useRecovery();const [hashRecovery,setHashRecovery]=useState(false);const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const [done,setDone]=useState(false);useEffect(()=>{setHashRecovery(new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery');},[]);async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!recovery&&!hashRecovery)return;const fd=new FormData(e.currentTarget);const password=String(fd.get('password')??'');if(password!==fd.get('confirm')){setMessage(t.mismatch);return;}setBusy(true);const {error}=await supabase.auth.updateUser({password});setBusy(false);if(error)setMessage(t.error);else{setDone(true);setMessage(t.resetDone);}}return <AuthLayout><h1>{t.resetTitle}</h1><p>{t.passwordHint}</p>{!recovery&&!hashRecovery?<div className="auth-feedback">{t.invalidReset}</div>:!done&&<form className="crm-form" onSubmit={submit}><label>{t.password}<input type="password" name="password" required minLength={8} autoComplete="new-password"/></label><label>{t.confirmPassword}<input type="password" name="confirm" required minLength={8} autoComplete="new-password"/></label><Button type="submit" disabled={busy}>{busy?t.loading:t.save}</Button></form>}{message&&<div className="auth-feedback" role="status">{message}</div>}<Button asChild variant="link" className="mt-5"><Link to={done?'/dashboard':'/auth'}>{done?t.dashboard:t.signin}</Link></Button></AuthLayout>;}
