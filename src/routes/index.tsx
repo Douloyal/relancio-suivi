@@ -1,8 +1,9 @@
-import {createFileRoute,useNavigate} from '@tanstack/react-router';
-import {useEffect,useState} from 'react';
-import {Dashboard} from '@/components/relancio/dashboard';
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {Users,FileText,Bell,ArrowRight} from 'lucide-react';
 import {head} from '@/lib/crm';
-import {demoData} from '@/lib/demo';
-import {useSession} from '@/lib/session';
-export const Route=createFileRoute('/')({head:()=>head('Relancio, votre espace commercial','Découvrez Relancio : suivez vos prospects, devis et relances avec un espace commercial simple et efficace.'),component:Index});
-function Index(){const [data]=useState(()=>demoData());const user=useSession();const nav=useNavigate();useEffect(()=>{if(user)nav({to:'/dashboard',replace:true});},[user,nav]);return <Dashboard data={data} demo/>;}
+import {useLanguage} from '@/lib/language';
+import {Button} from '@/components/ui/button';
+import {PublicHeader} from '@/components/relancio/public-header';
+import image from '@/assets/workspace.png.asset.json';
+export const Route=createFileRoute('/')({head:()=>head('Relancio · Suivi commercial','Ne perdez plus le fil de vos prospects. Relancio réunit vos devis, contacts et relances dans un espace simple.'),component:Home});
+function Home(){const {t,lang}=useLanguage();return <><PublicHeader/><main><section className="product-hero"><img src={image.url} alt={lang==='fr'?'Un espace de travail lumineux et moderne':'A bright modern workspace'}/><div className="product-hero-content"><h1>Relancio.</h1><h2>{lang==='fr'?'Ne laissez plus une opportunité vous échapper.':'Never let an opportunity slip away.'}</h2><p>{lang==='fr'?'Vos prospects, vos devis, vos prochaines relances. Tout est réuni pour garder le fil et transformer vos contacts en clients.':'Your prospects, quotes, and next follow-ups. Everything in one place to stay connected and turn contacts into customers.'}</p><div className="hero-actions"><Button asChild size="lg"><Link to="/auth">{t.start}<ArrowRight/></Link></Button><Button asChild variant="secondary" size="lg"><Link to="/demo">{t.preview}</Link></Button></div></div></section><section className="product-band"><h2>{lang==='fr'?'Des relations suivies. Des affaires qui avancent.':'Better follow-ups. Better business.'}</h2><div className="product-features"><article><Users size={25}/><h3>{t.prospects}</h3><p>{t.prospectSub}</p></article><article><FileText size={25}/><h3>{t.quotes}</h3><p>{t.quoteSub}</p></article><article><Bell size={25}/><h3>{t.reminders}</h3><p>{t.reminderSub}</p></article></div></section></main><footer className="product-footer"><span>© {new Date().getFullYear()} Relancio</span><Link to="/abonnements">{t.plans} →</Link></footer></>;}

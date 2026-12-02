@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AbonnementsRouteImport } from './routes/abonnements'
 import { Route as AccueilRouteImport } from './routes/accueil'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDevisRouteImport } from './routes/_authenticated/devis'
@@ -44,6 +45,11 @@ const AccueilRoute = AccueilRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/abonnements': typeof AbonnementsRoute
   '/accueil': typeof AccueilRoute
   '/auth': typeof AuthRoute
+  '/demo': typeof DemoRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/devis': typeof AuthenticatedDevisRoute
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/abonnements': typeof AbonnementsRoute
   '/accueil': typeof AccueilRoute
   '/auth': typeof AuthRoute
+  '/demo': typeof DemoRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/devis': typeof AuthenticatedDevisRoute
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/abonnements': typeof AbonnementsRoute
   '/accueil': typeof AccueilRoute
   '/auth': typeof AuthRoute
+  '/demo': typeof DemoRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/devis': typeof AuthenticatedDevisRoute
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/abonnements'
     | '/accueil'
     | '/auth'
+    | '/demo'
     | '/reset-password'
     | '/dashboard'
     | '/devis'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/abonnements'
     | '/accueil'
     | '/auth'
+    | '/demo'
     | '/reset-password'
     | '/dashboard'
     | '/devis'
@@ -158,6 +169,7 @@ export interface FileRouteTypes {
     | '/abonnements'
     | '/accueil'
     | '/auth'
+    | '/demo'
     | '/reset-password'
     | '/_authenticated/dashboard'
     | '/_authenticated/devis'
@@ -173,6 +185,7 @@ export interface RootRouteChildren {
   AbonnementsRoute: typeof AbonnementsRoute
   AccueilRoute: typeof AccueilRoute
   AuthRoute: typeof AuthRoute
+  DemoRoute: typeof DemoRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -292,6 +312,7 @@ const rootRouteChildren: RootRouteChildren = {
   AbonnementsRoute: AbonnementsRoute,
   AccueilRoute: AccueilRoute,
   AuthRoute: AuthRoute,
+  DemoRoute: DemoRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
