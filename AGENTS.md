@@ -35,3 +35,4 @@ use the editor.
 - Keep subscription definitions and CRM calculations in a browser-safe domain module, so future billing can share tested values without simulated entitlements.
 - Keep UI translations in a shared language context; future locales extend dictionaries without duplicating screens.
 - Keep public sample data separate from persisted data and label it explicitly; demo actions require sign-in and never pretend to save.
+- Run AI model calls only inside authenticated server functions via the Lovable AI Gateway SDK, so prompts and keys never reach the browser.
