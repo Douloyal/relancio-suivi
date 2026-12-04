@@ -4,4 +4,6 @@
 - [x] Dashboard, reminders, statistics and complete editing flows.
 - [x] French/English mobile-first interface and product homepage.
 - [x] Future subscription catalog and AI architecture without simulated integrations.
-- [ ] Verify real signed-in CRUD (waiting for the user to sign in), isolation rules, mobile layout and tests.
+- [ ] Complete the requested audit and deliver prioritized findings without changing the design.
+- [ ] Verify signed-in CRM create, edit, delete and reminders with an authorized separate test account.
+- [ ] Verify isolation rules, mobile layout and existing tests.
