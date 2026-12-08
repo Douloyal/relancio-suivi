@@ -14,6 +14,7 @@ export const draftFollowUp = createServerFn({ method: 'POST' })
     ]);
     if (p.error || !p.data) throw new Error('Prospect introuvable.');
     const w = await supabase.from('workspaces').select('name').eq('id', p.data.workspace_id).single();
+    if (q.error || ws.error || w.error) throw new Error('incomplete');
     const facts = {
       sender_company: w.data?.name ?? '',
       prospect: { name: p.data.name, company: p.data.company, status: p.data.status, notes: p.data.notes },
