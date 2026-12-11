@@ -59,6 +59,8 @@ export type Database = {
       }
       prospects: {
         Row: {
+          ai_priority: string | null
+          ai_priority_reason: string | null
           company: string
           created_at: string
           email: string
@@ -72,6 +74,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          ai_priority?: string | null
+          ai_priority_reason?: string | null
           company?: string
           created_at?: string
           email?: string
@@ -84,6 +88,8 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          ai_priority?: string | null
+          ai_priority_reason?: string | null
           company?: string
           created_at?: string
           email?: string

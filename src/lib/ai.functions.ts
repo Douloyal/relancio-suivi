@@ -40,3 +40,35 @@ export const draftFollowUp = createServerFn({ method: 'POST' })
       throw new Error('Génération impossible.');
     }
   });
+
+export const classifyProspect = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ prospect_id: z.uuid(), lang: z.enum(['fr', 'en']) }))
+  .handler(async ({ data, context }) => {
+    const { supabase } = context;
+    const [p, q] = await Promise.all([
+      supabase.from('prospects').select('name,company,email,phone,status,follow_up,notes').eq('id', data.prospect_id).single(),
+      supabase.from('quotes').select('title,amount,status,sent_at').eq('prospect_id', data.prospect_id).order('sent_at', { ascending: false }).limit(5),
+    ]);
+    if (p.error || !p.data || q.error) throw new Error('incomplete');
+    const { streamResponse, GatewayError } = await import('@lovable.dev/ai-gateway');
+    const language = data.lang === 'fr' ? 'French' : 'English';
+    try {
+      const stream = await streamResponse({
+        model: 'openai/gpt-6-astra',
+        instructions: `You prioritise sales prospects for a small business. Today is ${new Date().toISOString().slice(0, 10)}. Use only the facts given. Priority "high": strong buying signals, large or pending quotes, imminent follow-up. "low": little information or weak interest. Otherwise "medium". Write the reason in ${language}, one sentence, max 160 characters.`,
+        input: [{ role: 'user', content: `Prospect facts (JSON, amounts in euros):\n${JSON.stringify({ prospect: p.data, quotes: q.data ?? [] })}` }],
+        text: { format: { type: 'json_schema', name: 'priority', strict: true, schema: { type: 'object', additionalProperties: false, required: ['priority', 'reason'], properties: { priority: { type: 'string', enum: ['high', 'medium', 'low'] }, reason: { type: 'string' } } } } },
+      });
+      let text = '';
+      for await (const ev of stream) if (ev.type === 'response.output_text.delta') text += ev.delta;
+      const out = z.object({ priority: z.enum(['high', 'medium', 'low']), reason: z.string().min(1) }).parse(JSON.parse(text));
+      const reason = out.reason.trim().slice(0, 240);
+      const up = await supabase.from('prospects').update({ ai_priority: out.priority, ai_priority_reason: reason }).eq('id', data.prospect_id);
+      if (up.error) throw new Error('save');
+      return { priority: out.priority, reason };
+    } catch (e) {
+      if (e instanceof GatewayError) console.error('AI priority failed', e.code, e.ids);
+      throw new Error('Classement impossible.');
+    }
+  });

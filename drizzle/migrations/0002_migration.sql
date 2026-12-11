@@ -1,0 +1,1 @@
+alter table public.prospects add column ai_priority text check (ai_priority in ('high','medium','low')), add column ai_priority_reason text;
