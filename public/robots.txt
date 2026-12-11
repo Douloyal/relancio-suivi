@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://faithful-frame-interface-craft.lovable.app/sitemap.xml
+Sitemap: https://relancio-suivi.lovable.app/sitemap.xml
