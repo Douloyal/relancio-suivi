@@ -8,3 +8,5 @@
 - [x] Apply priority audit fixes (cents, reminder label, quote history, AI read errors, period label, language memory, copy fallback).
 - [ ] Verify signed-in CRM operations, auth lifecycle, private mobile screens and two-company isolation; blocked because test-account creation was refused by the action tool.
 - [x] Review isolation rules, public/mobile layout and existing tests (9 passed); anonymous private server-function call rejected.
+- [x] Diagnose the CRM evolution against current code, live schema/access rules and public desktop/mobile checks.
+- [ ] Implement the proposed CRM evolution; awaiting validation of the diagnostic and phased order.
