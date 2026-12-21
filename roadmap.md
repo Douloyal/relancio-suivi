@@ -6,7 +6,10 @@
 - [x] Future subscription catalog and AI architecture without simulated integrations.
 - [x] Complete the available audit and deliver prioritized findings without changing the design.
 - [x] Apply priority audit fixes (cents, reminder label, quote history, AI read errors, period label, language memory, copy fallback).
-- [ ] Verify signed-in CRM operations, auth lifecycle, private mobile screens and two-company isolation; blocked because test-account creation was refused by the action tool.
+- [x] Verify existing signed-in pages and session reload in read-only desktop/mobile checks; add six isolated identity-verification tests (15 total passed).
+- [ ] Verify CRM writes, auth lifecycle, AI generation and two-company isolation; requires permission for test data/accounts outside the current no-data-change phase.
 - [x] Review isolation rules, public/mobile layout and existing tests (9 passed); anonymous private server-function call rejected.
 - [x] Diagnose the CRM evolution against current code, live schema/access rules and public desktop/mobile checks.
-- [ ] Implement the proposed CRM evolution; awaiting validation of the diagnostic and phased order.
+- [x] Present targeted reliability fixes: shortened read batches, visible automatic AI failure and dependency advisories.
+- [ ] Apply targeted reliability fixes; awaiting approval of the presented changes before altering application behaviour.
+- [ ] Implement clients, detailed quotes, reminders and teams; awaits separate approval after reliability work.
