@@ -11,5 +11,5 @@
 - [x] Review isolation rules, public/mobile layout and existing tests (9 passed); anonymous private server-function call rejected.
 - [x] Diagnose the CRM evolution against current code, live schema/access rules and public desktop/mobile checks.
 - [x] Present targeted reliability fixes: shortened read batches, visible automatic AI failure and dependency advisories.
-- [ ] Apply targeted reliability fixes; awaiting approval of the presented changes before altering application behaviour.
+- [x] Apply targeted reliability fixes: complete shortened-batch reads, visible AI classification failure and compatible dependency updates; 18 tests and read-only desktop/mobile checks passed.
 - [ ] Implement clients, detailed quotes, reminders and teams; awaits separate approval after reliability work.

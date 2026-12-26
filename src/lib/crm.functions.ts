@@ -3,20 +3,12 @@ import { queryOptions } from '@tanstack/react-query';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { prospectSchema, quoteSchema } from './crm';
+import { readAllRows } from './crm-read.server';
 export const getCrm = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async ({context}) => {
   const {supabase}=context;
   const {data:wid,error} = await supabase.rpc('ensure_workspace');
   if(error || !wid) throw new Error('Impossible de charger votre espace.');
-  async function rows<T>(read:(from:number)=>PromiseLike<{data:T[]|null;error:unknown}>) {
-    const all: T[]=[];
-    for(let from=0;;from+=1000) {
-      const result=await read(from);
-      if(result.error) throw new Error('Impossible de charger les données.');
-      const batch=result.data??[]; all.push(...batch); if(batch.length<1000) break;
-    }
-    return all;
-  }
-  const [prospects,quotes,interactions,workspace]=await Promise.all([rows(from=>supabase.from('prospects').select('*').eq('workspace_id',wid).order('created_at',{ascending:false}).order('id').range(from,from+999)),rows(from=>supabase.from('quotes').select('*').eq('workspace_id',wid).order('created_at',{ascending:false}).order('id').range(from,from+999)),rows(from=>supabase.from('interactions').select('*').eq('workspace_id',wid).order('created_at',{ascending:false}).order('id').range(from,from+999)),supabase.from('workspaces').select('id,name').eq('id',wid).single()]);
+  const [prospects,quotes,interactions,workspace]=await Promise.all([readAllRows(from=>supabase.from('prospects').select('*').eq('workspace_id',wid).order('created_at',{ascending:false}).order('id').range(from,from+999)),readAllRows(from=>supabase.from('quotes').select('*').eq('workspace_id',wid).order('created_at',{ascending:false}).order('id').range(from,from+999)),readAllRows(from=>supabase.from('interactions').select('*').eq('workspace_id',wid).order('created_at',{ascending:false}).order('id').range(from,from+999)),supabase.from('workspaces').select('id,name').eq('id',wid).single()]);
   if(workspace.error) throw new Error('Espace indisponible.');
   return {workspace:workspace.data,prospects,quotes,interactions};
 });
